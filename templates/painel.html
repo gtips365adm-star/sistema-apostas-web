@@ -1,0 +1,51 @@
+{% extends "base.html" %}{% block content %}<div class="flex justify-between items-center mb-8"><h1 class="text-3xl font-bold text-white">Painel de Apostas de {{ current_user.nome or current_user.email }}</h1><a href="{{ url_for('capturar_manual') }}"class="bg-green-600 hover:bg-green-700 text-white font-semibold py-2 px-4 rounded-lg transition duration-200 shadow-md">+ Inserir Nova Aposta Manual</a></div><div class="bg-gray-900 p-6 rounded-xl shadow-2xl border border-gray-700"><h2 class="text-2xl font-semibold mb-4 text-green-400">Apostas Disponíveis (Fonte Central)</h2>{% if not apostas_centrais %}
+    <p class="text-gray-400 text-center py-6">Nenhuma aposta capturada ainda. Use o botão acima para inserir uma manualmente.</p>
+{% else %}
+    <div class="space-y-4">
+        <!-- Tabela de Apostas -->
+        {% for aposta in apostas_centrais %}
+            <div class="bg-gray-800 p-4 rounded-lg flex justify-between items-center shadow-md hover:shadow-lg transition duration-150 border-l-4 
+                        {% if aposta.id in registros_pessoais %}
+                            {% if registros_pessoais[aposta.id].status == 'Feita' %}border-blue-500{% elif registros_pessoais[aposta.id].status == 'Excluída' %}border-red-500{% else %}border-yellow-500{% endif %}
+                        {% else %}
+                            border-gray-600
+                        {% endif %}">
+                
+                <div>
+                    <p class="text-lg font-bold text-white">{{ aposta.jogo }}</p>
+                    <p class="text-sm text-gray-400">
+                        Data: {{ aposta.data_hora }} | Odds Casa: <span class="text-green-300 font-medium">{{ aposta.odds_casa }}</span> | Odds Fora: <span class="text-red-300 font-medium">{{ aposta.odds_fora }}</span>
+                    </p>
+                    <p class="text-xs text-gray-500">
+                        Fonte: {{ aposta.fonte }} | ID Central: {{ aposta.id }}
+                    </p>
+                </div>
+
+                <!-- Controle de Status Pessoal do Usuário -->
+                <div class="text-right">
+                    {% if aposta.id in registros_pessoais %}
+                        <!-- Se o usuário JÁ REGISTROU, mostre o status e as opções de gerenciamento -->
+                        {% set registro = registros_pessoais[aposta.id] %}
+                        <p class="font-semibold mb-2 
+                            {% if registro.status == 'Feita' %}text-blue-400{% elif registro.status == 'Excluída' %}text-red-400{% else %}text-yellow-400{% endif %}">
+                            Status Pessoal: {{ registro.status }}
+                        </p>
+                        <a href="{{ url_for('gerenciar_aposta', aposta_id=aposta.id) }}" 
+                           class="bg-blue-600 hover:bg-blue-700 text-white text-sm py-1 px-3 rounded-lg transition duration-150">
+                            Gerenciar Registro
+                        </a>
+                    {% else %}
+                        <!-- Se o usuário AINDA NÃO REGISTROU, mostre o botão de registro -->
+                        <form action="{{ url_for('registrar_aposta', aposta_id=aposta.id) }}" method="POST" class="inline">
+                            <button type="submit" 
+                                    class="bg-yellow-600 hover:bg-yellow-700 text-white text-sm py-1 px-3 rounded-lg transition duration-150">
+                                Registrar no Meu Painel
+                            </button>
+                        </form>
+                    {% endif %}
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% endif %}
+</div>{% endblock %}

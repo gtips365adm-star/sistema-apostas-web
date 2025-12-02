@@ -1,0 +1,40 @@
+{% extends "base.html" %}{% block content %}<div class="max-w-xl mx-auto mt-10 p-8 bg-gray-900 shadow-xl rounded-xl border border-gray-700"><h2 class="text-3xl font-bold text-center mb-6 text-green-400">Captura Manual de Aposta</h2><p class="text-center text-gray-400 mb-6">Insira os dados da aposta antes de enviá-los para a Fonte Central.</p><form method="POST" action="{{ url_for('capturar_manual') }}" class="space-y-4">
+    
+    <div>
+        <label for="jogo" class="block text-sm font-medium text-gray-300 mb-1">Jogo / Partida (Ex: Time A vs Time B)</label>
+        <input type="text" id="jogo" name="jogo" required placeholder="Ex: Flamengo vs Vasco"
+               class="w-full px-4 py-2 border border-gray-600 rounded-lg bg-gray-700 text-white focus:ring-green-500 focus:border-green-500" />
+    </div>
+    
+    <div class="grid grid-cols-2 gap-4">
+        <div>
+            <label for="odds_casa" class="block text-sm font-medium text-gray-300 mb-1">Odds Time Casa</label>
+            <input type="number" step="0.01" id="odds_casa" name="odds_casa" required placeholder="Ex: 1.55"
+                   class="w-full px-4 py-2 border border-gray-600 rounded-lg bg-gray-700 text-white focus:ring-green-500 focus:border-green-500" />
+        </div>
+        <div>
+            <label for="odds_fora" class="block text-sm font-medium text-gray-300 mb-1">Odds Time Fora</label>
+            <input type="number" step="0.01" id="odds_fora" name="odds_fora" required placeholder="Ex: 4.20"
+                   class="w-full px-4 py-2 border border-gray-600 rounded-lg bg-gray-700 text-white focus:ring-green-500 focus:border-green-500" />
+        </div>
+    </div>
+    
+    <div>
+        <label for="data_hora" class="block text-sm font-medium text-gray-300 mb-1">Data e Hora (Ex: YYYY-MM-DD HH:MM:SS)</label>
+        <!-- Usar um campo de texto por enquanto, pois o input datetime do HTML pode variar -->
+        <input type="text" id="data_hora" name="data_hora" required placeholder="2025-12-30 20:00:00"
+               class="w-full px-4 py-2 border border-gray-600 rounded-lg bg-gray-700 text-white focus:ring-green-500 focus:border-green-500" />
+    </div>
+    
+    <div>
+        <label for="fonte" class="block text-sm font-medium text-gray-300 mb-1">Fonte (Opcional)</label>
+        <input type="text" id="fonte" name="fonte" placeholder="Ex: Telegram"
+               class="w-full px-4 py-2 border border-gray-600 rounded-lg bg-gray-700 text-white focus:ring-green-500 focus:border-green-500" />
+    </div>
+    
+    <button type="submit" 
+            class="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-3 px-4 rounded-lg transition duration-200 shadow-md transform hover:scale-[1.01] mt-6">
+        Salvar Aposta na Fonte Central
+    </button>
+</form>
+</div>{% endblock %}
